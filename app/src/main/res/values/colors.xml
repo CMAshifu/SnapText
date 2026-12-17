@@ -1,0 +1,5 @@
+<resources>
+    <color name="ic_launcher_background">#0A5AF5</color>
+    <!-- Business name color: dark red -->
+    <color name="business_red">#8B0000</color>
+</resources>

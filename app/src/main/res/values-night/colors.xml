@@ -1,0 +1,4 @@
+<resources>
+    <!-- Dark theme: a brighter dark red so it stays readable on a black background -->
+    <color name="business_red">#E53935</color>
+</resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/action_saved"
+        android:icon="@drawable/ic_bookmarks"
+        android:title="@string/saved_texts"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/action_settings"
+        android:icon="@drawable/ic_settings"
+        android:title="@string/settings"
+        app:showAsAction="always">
+        <menu>
+            <item
+                android:id="@+id/action_auto_code"
+                android:checkable="true"
+                android:title="@string/auto_code" />
+            <item android:id="@+id/action_theme" android:title="@string/theme" />
+            <item android:id="@+id/action_help" android:title="@string/help" />
+            <item android:id="@+id/action_about" android:title="@string/about" />
+        </menu>
+    </item>
+</menu>
