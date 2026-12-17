@@ -2,7 +2,6 @@ package com.snaptext.app
 
 import android.content.ClipData
 import android.content.ClipboardManager
-import android.Manifest
 import android.content.Intent
 import android.provider.Settings
 import android.net.Uri
@@ -48,11 +47,11 @@ class MainActivity : AppCompatActivity() {
     // Asks for text-message (and notification) permission for Auto-copy codes
     private val codePermissions =
         registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
-            if (CodeCopier.hasSmsPermission(this)) {
-                CodeCopier.setEnabled(this, true)
+            if (AutoCode.hasPermission(this)) {
+                AutoCode.setEnabled(this, true)
                 toast(getString(R.string.auto_code_on))
             } else {
-                CodeCopier.setEnabled(this, false)
+                AutoCode.setEnabled(this, false)
                 showSmsBlockedHelp()
             }
             invalidateOptionsMenu()
@@ -252,8 +251,10 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onPrepareOptionsMenu(menu: Menu): Boolean {
-        menu.findItem(R.id.action_auto_code)?.isChecked =
-            CodeCopier.isEnabled(this) && CodeCopier.hasSmsPermission(this)
+        menu.findItem(R.id.action_auto_code)?.apply {
+            isVisible = AutoCode.available
+            isChecked = AutoCode.isOn(this@MainActivity)
+        }
         return super.onPrepareOptionsMenu(menu)
     }
 
@@ -293,8 +294,9 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun toggleAutoCode() {
-        if (CodeCopier.isEnabled(this) && CodeCopier.hasSmsPermission(this)) {
-            CodeCopier.setEnabled(this, false)
+        if (!AutoCode.available) return
+        if (AutoCode.isOn(this)) {
+            AutoCode.setEnabled(this, false)
             toast(getString(R.string.auto_code_off))
             invalidateOptionsMenu()
             return
@@ -303,9 +305,7 @@ class MainActivity : AppCompatActivity() {
             .setTitle(R.string.auto_code)
             .setMessage(R.string.auto_code_intro)
             .setPositiveButton(R.string.turn_on) { _, _ ->
-                val perms = mutableListOf(Manifest.permission.RECEIVE_SMS)
-                if (Build.VERSION.SDK_INT >= 33) perms.add(Manifest.permission.POST_NOTIFICATIONS)
-                codePermissions.launch(perms.toTypedArray())
+                codePermissions.launch(AutoCode.permissionsToRequest())
             }
             .setNegativeButton(R.string.cancel, null)
             .show()

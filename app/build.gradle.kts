@@ -11,23 +11,40 @@ android {
         applicationId = "com.snaptext.app"
         minSdk = 24
         targetSdk = 34
-        versionCode = 2
-        versionName = "1.1"
+        versionCode = 3
+        versionName = "1.2"
     }
 
-    // One permanent key, so each new build can update the app already on your phone
+    // Two versions: "standard" for customers, "personal" adds Auto-copy codes
+    flavorDimensions += "version"
+    productFlavors {
+        create("standard") {
+            dimension = "version"
+        }
+        create("personal") {
+            dimension = "version"
+            applicationIdSuffix = ".personal"
+            versionNameSuffix = " Personal"
+        }
+    }
+
+    // The signing key comes from GitHub Secrets (never stored in these files)
+    val keystorePath: String? = System.getenv("SIGNING_KEYSTORE_FILE")
     signingConfigs {
-        getByName("debug") {
-            storeFile = file("snaptext.keystore")
-            storePassword = "snaptext123"
-            keyAlias = "snaptext"
-            keyPassword = "snaptext123"
+        create("release") {
+            if (keystorePath != null) {
+                storeFile = file(keystorePath)
+                storePassword = System.getenv("SIGNING_PASSWORD")
+                keyAlias = "snaptext"
+                keyPassword = System.getenv("SIGNING_PASSWORD")
+            }
         }
     }
 
     buildTypes {
         release {
             isMinifyEnabled = false
+            if (keystorePath != null) signingConfig = signingConfigs.getByName("release")
         }
     }
 

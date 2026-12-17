@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="take_photo"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_camera"
+        android:shortcutShortLabel="@string/take_photo">
+        <intent
+            android:action="com.snaptext.app.TAKE_PHOTO"
+            android:targetPackage="com.snaptext.app.personal"
+            android:targetClass="com.snaptext.app.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="from_gallery"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_gallery"
+        android:shortcutShortLabel="@string/pick_image">
+        <intent
+            android:action="com.snaptext.app.PICK_IMAGE"
+            android:targetPackage="com.snaptext.app.personal"
+            android:targetClass="com.snaptext.app.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="saved_texts"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_saved"
+        android:shortcutShortLabel="@string/saved_texts">
+        <intent
+            android:action="com.snaptext.app.OPEN_SAVED"
+            android:targetPackage="com.snaptext.app.personal"
+            android:targetClass="com.snaptext.app.MainActivity" />
+    </shortcut>
+</shortcuts>

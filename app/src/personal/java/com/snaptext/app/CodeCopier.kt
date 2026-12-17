@@ -134,3 +134,20 @@ class ClearClipboardReceiver : BroadcastReceiver() {
         }
     }
 }
+
+/** Personal version: Auto-copy codes is available. */
+object AutoCode {
+    const val available = true
+
+    fun hasPermission(ctx: Context) = CodeCopier.hasSmsPermission(ctx)
+
+    fun isOn(ctx: Context) = CodeCopier.isEnabled(ctx) && CodeCopier.hasSmsPermission(ctx)
+
+    fun setEnabled(ctx: Context, on: Boolean) = CodeCopier.setEnabled(ctx, on)
+
+    fun permissionsToRequest(): Array<String> {
+        val perms = mutableListOf(Manifest.permission.RECEIVE_SMS)
+        if (Build.VERSION.SDK_INT >= 33) perms.add(Manifest.permission.POST_NOTIFICATIONS)
+        return perms.toTypedArray()
+    }
+}
