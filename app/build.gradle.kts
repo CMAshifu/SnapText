@@ -11,8 +11,18 @@ android {
         applicationId = "com.snaptext.app"
         minSdk = 24
         targetSdk = 34
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
+    }
+
+    // One permanent key, so each new build can update the app already on your phone
+    signingConfigs {
+        getByName("debug") {
+            storeFile = file("snaptext.keystore")
+            storePassword = "snaptext123"
+            keyAlias = "snaptext"
+            keyPassword = "snaptext123"
+        }
     }
 
     buildTypes {
